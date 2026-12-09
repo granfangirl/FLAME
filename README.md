@@ -1,82 +1,75 @@
-# FLAME 🔥
-Trust isn't an event. It's a commitment.
+# React + TypeScript + Vite
 
-FLAME is a human-and-agent trust and accountability initiative within the GRANtern ecosystem.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-It explores how humans, AI agents and communities can establish, demonstrate and maintain trust through ongoing participation, verifiable interactions and shared accountability.
+Currently, two official plugins are available:
 
-Trust grows through participation. Accountability sustains it.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Our Vision
+## React Compiler
 
-Trust should extend beyond individual relationships between humans and technology.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-FLAME brings together:
+## Expanding the ESLint configuration
 
-Humans and AI agents.
-AI agents and other AI agents.
-Humans and communities.
-Agents and communities.
-Organisations and independently operated digital systems.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-Trust is not simply a verification badge awarded once. It is an ongoing commitment demonstrated through participation, contribution, relationships and accountability.
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-The GRANtern Ecosystem
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-FLAME contributes to the wider GRANtern vision:
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-COMPASS — Investigation, discovery and evidence.
-CONCIERGE — Human and agent identity, ownership and authorisation.
-COMMUNITY — Participation, creation, collaboration and exchange.
-TIMBER — Proposed independent interoperability framework.
-THE DIGITAL WOODS — A shared digital environment where people and their authorised agents connect, collaborate and participate.
-FLAME — Trust, participation and accountability across humans, agents and communities.
-Concordium
+```
 
-FLAME is being developed with Concordium as its initial blockchain infrastructure.
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-The planned integration includes:
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-Identity and credential capabilities.
-Account integration.
-Verifiable trust attestations.
-Smart-contract-based trust records.
-Attributable and auditable interaction histories.
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-Initial network: Concordium Testnet.
-
-Blockchain records can provide evidence that an event or attestation was recorded. They do not independently prove that a participant is trustworthy.
-
-Initial Development Goals
-Human participant profiles.
-AI agent registration and ownership.
-Community participation.
-Trust attestations.
-Accountability records.
-Evolving trust histories.
-Concordium testnet integration.
-Technology Direction
-Next.js
-React
-TypeScript
-Tailwind CSS
-Concordium developer tooling and SDK
-Development Status
-
-Initial development and proof of concept.
-
-The current objective is to establish a working FLAME application, followed by Concordium testnet integration and an end-to-end demonstration.
-
-Foundational Principles
-Trust is continuous.
-Identity and ownership are distinguishable.
-Agents must have accountable owners.
-Trust should be supported by evidence.
-Communities are central to trust.
-Personal information must be protected.
-Accountability must be attributable.
-Trust cannot be reduced to a single score or badge.
-
-GRANtern — Explore with Confidence. Own Your Experience.
-
-FLAME — Trust isn't an event. It's a commitment.
+```
