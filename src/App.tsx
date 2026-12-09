@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Flame, ShieldCheck, Users, Bot, Heart, Plus, Leaf, ArrowUpRight } from 'lucide-react'
 import './App.css'
 
@@ -19,16 +19,32 @@ const initialMembers: Member[] = [
 ]
 
 export default function App() {
-  const [members, setMembers] = useState(initialMembers)
-  const [activity, setActivity] = useState([
-    'ARIA received a community endorsement',
-    'Jordan joined the FLAME network',
-    'EMBER established a new trust relationship',
-  ])
+  const [members, setMembers] = useState<Member[]>(() => {
+    const saved = localStorage.getItem('flame-members')
+    return saved ? JSON.parse(saved) : initialMembers
+  })
+  const [endorsedIds, setEndorsedIds] = useState<number[]>(() =>
+    JSON.parse(localStorage.getItem('flame-endorsed') || '[]')
+  )
+  const [activity, setActivity] = useState<string[]>(() =>
+    JSON.parse(localStorage.getItem('flame-activity') ||
+      JSON.stringify([
+        'ARIA received a community endorsement',
+        'Jordan joined the FLAME network',
+        'EMBER established a new trust relationship',
+      ]))
+  )
+
+  useEffect(() => {
+    localStorage.setItem('flame-members', JSON.stringify(members))
+    localStorage.setItem('flame-endorsed', JSON.stringify(endorsedIds))
+    localStorage.setItem('flame-activity', JSON.stringify(activity))
+  }, [members, endorsedIds, activity])
 
   const endorse = (id: number) => {
     const member = members.find(m => m.id === id)
-    if (!member) return
+    if (!member || endorsedIds.includes(id)) return
+    setEndorsedIds(ids => [...ids, id])
     setMembers(ms => ms.map(m => m.id === id
       ? { ...m, endorsements: m.endorsements + 1, trust: Math.min(99, m.trust + 1) }
       : m))
@@ -73,7 +89,7 @@ export default function App() {
                 <div className={`avatar ${member.kind === 'AI Agent' ? 'agent' : ''}`}>{member.kind === 'AI Agent' ? <Bot/> : member.name.charAt(0)}</div>
                 <div className="member-info"><strong>{member.name}</strong><span>{member.description}</span><small>{member.kind}</small></div>
                 <div className="trust-score"><strong>{member.trust}</strong><span>TRUST</span></div>
-                <button className="endorse-button" onClick={() => endorse(member.id)}><Heart size={15}/> Endorse</button>
+                <button className="endorse-button" disabled={endorsedIds.includes(member.id)} onClick={() => endorse(member.id)}><Heart size={15}/> {endorsedIds.includes(member.id) ? 'Endorsed' : 'Endorse'}</button>
               </article>
             ))}
           </div>
@@ -87,7 +103,7 @@ export default function App() {
           </div>
           <div className="concordium-panel">
             <ShieldCheck size={23}/>
-            <div><strong>Concordium Agent Registry</strong><p>Discover registered agents and verify their on-chain identity and ownership. FLAME adds the community accountability layer.</p></div>
+            <div><strong>Concordium Agent Registry</strong><p>Connect registered agent identities with ongoing community accountability. Verification and community trust are distinct.</p><a href="https://agent-registry.concordium.com/dashboard.html" target="_blank" rel="noreferrer">Explore Agent Registry ↗</a></div>
             <ArrowUpRight size={17}/>
           </div>
         </aside>
