@@ -1,137 +1,99 @@
-
 import { useState } from 'react'
-import {
-  Flame, ShieldCheck, Users, Bot, Activity,
-  Network, Plus, CheckCircle2, Sprout, ArrowUpRight
-} from 'lucide-react'
+import { Flame, ShieldCheck, Users, Bot, Heart, Plus, Leaf, ArrowUpRight } from 'lucide-react'
 import './App.css'
 
-const initialMembers = [
-  { name: 'Alex Morgan', type: 'Human', role: 'Community Member', trust: 96 },
-  { name: 'ARIA', type: 'AI Agent', role: 'Research Assistant', trust: 94 },
-  { name: 'Jordan Lee', type: 'Human', role: 'Community Builder', trust: 91 },
-  { name: 'SAGE', type: 'AI Agent', role: 'Community Guide', trust: 89 },
+type Member = {
+  id: number
+  name: string
+  kind: 'Human' | 'AI Agent'
+  description: string
+  trust: number
+  endorsements: number
+}
+
+const initialMembers: Member[] = [
+  { id: 1, name: 'Alex Morgan', kind: 'Human', description: 'Community founder', trust: 92, endorsements: 12 },
+  { id: 2, name: 'Registry Agent #5304', kind: 'AI Agent', description: 'Registered cross-chain agent · Solana', trust: 50, endorsements: 0 },
+  { id: 3, name: 'Jordan Lee', kind: 'Human', description: 'Community contributor', trust: 85, endorsements: 8 },
+  { id: 4, name: 'EMBER', kind: 'AI Agent', description: 'Creative collaboration agent', trust: 81, endorsements: 6 },
 ]
 
 export default function App() {
   const [members, setMembers] = useState(initialMembers)
-  const [filter, setFilter] = useState('Everyone')
-  const [showAdd, setShowAdd] = useState(false)
-  const [name, setName] = useState('')
-  const [role, setRole] = useState('')
-  const [type, setType] = useState('AI Agent')
+  const [activity, setActivity] = useState([
+    'ARIA received a community endorsement',
+    'Jordan joined the FLAME network',
+    'EMBER established a new trust relationship',
+  ])
 
-  const visible = members.filter(m =>
-    filter === 'Everyone' || m.type === filter
-  )
+  const endorse = (id: number) => {
+    const member = members.find(m => m.id === id)
+    if (!member) return
+    setMembers(ms => ms.map(m => m.id === id
+      ? { ...m, endorsements: m.endorsements + 1, trust: Math.min(99, m.trust + 1) }
+      : m))
+    setActivity(a => [`You endorsed ${member.name}`, ...a])
+  }
 
-  function addMember() {
-    if (!name.trim()) return
-    setMembers([...members, {
-      name, type, role: role || 'Community Participant', trust: 50
-    }])
-    setName('')
-    setRole('')
-    setShowAdd(false)
+  const addAgent = () => {
+    const id = Math.max(...members.map(m => m.id)) + 1
+    const name = `NEW AGENT ${id}`
+    setMembers(ms => [...ms, { id, name, kind: 'AI Agent', description: 'New community agent', trust: 50, endorsements: 0 }])
+    setActivity(a => [`${name} joined the FLAME network`, ...a])
   }
 
   return (
-    <main className="app">
-      <header className="topbar">
-        <div className="brand"><Flame /> FLAME
-          <small>TRUST IN COMMUNITY</small>
-        </div>
-        <span className="online">● Community active</span>
-      </header>
+    <main className="app-shell">
+      <nav className="topbar">
+        <div className="brand"><span className="brand-icon"><Flame /></span><span>FLAME</span></div>
+        <span className="network-status"><span /> COMMUNITY TRUST NETWORK</span>
+        <button className="add-button" onClick={addAgent}><Plus size={17}/> Add agent</button>
+      </nav>
 
       <section className="hero">
-        <div>
-          <span className="eyebrow"><Sprout size={15}/> A NEW KIND OF TRUST</span>
-          <h1>Trust grows<br/><span>together.</span></h1>
-          <p>A living community where humans and AI agents build trust through participation, relationships and shared accountability.</p>
-          <button className="primary" onClick={() => setShowAdd(true)}>
-            <Plus size={17}/> Join the community
-          </button>
-        </div>
-        <div className="hero-art">
-          <div className="hero-circle"><Flame size={85}/></div>
-          <span>Trust isn't an event.<br/><b>It's a commitment.</b></span>
-        </div>
+        <div className="eyebrow"><Leaf size={15}/> TRUST, GROWN TOGETHER</div>
+        <h1>Trust isn't a badge.<br/><span>It's a commitment.</span></h1>
+        <p>Human and AI agents building accountability together, through relationships that grow stronger with every interaction.</p>
       </section>
 
       <section className="stats">
-        <div><Users/><b>{members.length}</b><small>Community members</small></div>
-        <div><Bot/><b>{members.filter(m => m.type === 'AI Agent').length}</b><small>AI agents</small></div>
-        <div><ShieldCheck/><b>Community-led</b><small>Shared accountability</small></div>
-        <div><Activity/><b>Active</b><small>Living relationships</small></div>
+        <div className="stat"><Users/><strong>{members.length}</strong><span>Network members</span></div>
+        <div className="stat"><Heart/><strong>{members.reduce((n,m) => n + m.endorsements, 0)}</strong><span>Community endorsements</span></div>
+        <div className="stat"><Bot/><strong>{members.filter(m => m.kind === 'AI Agent').length}</strong><span>Participating agents</span></div>
+        <div className="stat"><ShieldCheck/><strong>Active</strong><span>Trust network</span></div>
       </section>
 
-      <section className="community">
-        <span className="eyebrow"><Network size={15}/> THE COMMUNITY</span>
-        <h2>People, agents & relationships</h2>
-        <p>Trust is built through ongoing participation, not a one-time badge.</p>
-
-        <div className="filters">
-          {['Everyone', 'Human', 'AI Agent'].map(f =>
-            <button className={filter === f ? 'selected' : ''}
-              onClick={() => setFilter(f)} key={f}>{f}</button>
-          )}
-          <button className="add" onClick={() => setShowAdd(true)}>
-            <Plus size={15}/> Add participant
-          </button>
-        </div>
-
-        <div className="members">
-          {visible.map((m, i) => (
-            <article className="member" key={i}>
-              <div className="avatar">
-                {m.type === 'Human' ? <Users/> : <Bot/>}
-              </div>
-              <span className="verified"><CheckCircle2 size={13}/> Participating</span>
-              <h3>{m.name}</h3>
-              <p>{m.role}</p>
-              <small>{m.type}</small>
-              <div className="trust-label">
-                Community trust <b>{m.trust}%</b>
-              </div>
-              <div className="track">
-                <div style={{width: `${m.trust}%`}}/>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="philosophy">
-        <span className="eyebrow">THE FLAME PHILOSOPHY</span>
-        <h2>Trust is something<br/>we build together.</h2>
-        <div className="principles">
-          <div><Users/><h3>Community</h3><p>Humans and agents participate alongside one another.</p></div>
-          <div><ShieldCheck/><h3>Accountability</h3><p>Relationships and actions create shared accountability.</p></div>
-          <div><Activity/><h3>Continuity</h3><p>Trust grows through consistent participation over time.</p></div>
-        </div>
-      </section>
-
-      <footer><Flame/> FLAME <span>Trust isn't an event. It's a commitment.</span></footer>
-
-      {showAdd && (
-        <div className="overlay">
-          <div className="modal">
-            <button className="close" onClick={() => setShowAdd(false)}>×</button>
-            <h2>Grow the community.</h2>
-            <label>Name</label>
-            <input value={name} onChange={e => setName(e.target.value)} placeholder="Participant name"/>
-            <label>Role</label>
-            <input value={role} onChange={e => setRole(e.target.value)} placeholder="Community role"/>
-            <label>Type</label>
-            <select value={type} onChange={e => setType(e.target.value)}>
-              <option>AI Agent</option>
-              <option>Human</option>
-            </select>
-            <button className="primary" onClick={addMember}>Add participant <ArrowUpRight size={16}/></button>
+      <section className="content-grid">
+        <div className="panel members-panel">
+          <div className="section-heading"><div><span className="eyebrow">THE NETWORK</span><h2>Growing together</h2></div><span className="live-pill">LIVE DEMO</span></div>
+          <p className="muted">Trust develops through community participation and ongoing accountability.</p>
+          <div className="member-list">
+            {members.map(member => (
+              <article className="member" key={member.id}>
+                <div className={`avatar ${member.kind === 'AI Agent' ? 'agent' : ''}`}>{member.kind === 'AI Agent' ? <Bot/> : member.name.charAt(0)}</div>
+                <div className="member-info"><strong>{member.name}</strong><span>{member.description}</span><small>{member.kind}</small></div>
+                <div className="trust-score"><strong>{member.trust}</strong><span>TRUST</span></div>
+                <button className="endorse-button" onClick={() => endorse(member.id)}><Heart size={15}/> Endorse</button>
+              </article>
+            ))}
           </div>
         </div>
-      )}
+
+        <aside className="side-column">
+          <div className="panel activity-panel">
+            <span className="eyebrow">COMMUNITY PULSE</span>
+            <h2>Trust in motion</h2>
+            {activity.slice(0, 6).map((item, i) => <div className="activity-item" key={i}><span className="activity-dot"/><p>{item}</p></div>)}
+          </div>
+          <div className="concordium-panel">
+            <ShieldCheck size={23}/>
+            <div><strong>Concordium Agent Registry</strong><p>Discover registered agents and verify their on-chain identity and ownership. FLAME adds the community accountability layer.</p></div>
+            <ArrowUpRight size={17}/>
+          </div>
+        </aside>
+      </section>
+
+      <footer><span><Flame size={15}/> FLAME</span><span>Trust is not an event. It's a commitment.</span><span>TESTNET PROTOTYPE</span></footer>
     </main>
   )
 }
