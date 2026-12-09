@@ -74,3 +74,18 @@ footer span:first-child { display: flex; align-items: center; gap: 6px; font-wei
   text-decoration: none;
 }
 .registry-link:hover { background: #d5e9d0; }
+
+.relationships-panel {
+  margin-top: 24px;
+  padding: 28px;
+}
+
+.relationship-list {
+  margin-top: 18px;
+}
+
+.trust-note {
+  margin-top: 20px;
+  color: #47734f;
+  font-weight: 600;
+}

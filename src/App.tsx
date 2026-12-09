@@ -109,6 +109,27 @@ export default function App() {
         </aside>
       </section>
 
+
+      <section className="panel relationships-panel">
+        <span className="eyebrow">TRUST IN COMMUNITY</span>
+        <h2>Your growing trust relationships</h2>
+        <p className="muted">Trust grows through participation, recognition and continued accountability.</p>
+        <div className="relationship-list">
+          {endorsedIds.length === 0 ? (
+            <p className="muted">Your trust relationships will appear here as you endorse community members.</p>
+          ) : endorsedIds.map(id => {
+            const member = members.find(m => m.id === id)
+            return member ? (
+              <div className="activity-item" key={id}>
+                <span className="activity-dot"/>
+                <p><strong>You</strong> established a trust relationship with <strong>{member.name}</strong></p>
+              </div>
+            ) : null
+          })}
+        </div>
+        <p className="trust-note">Trust is not a one-time verification. It is an ongoing community commitment.</p>
+      </section>
+
       <footer><span><Flame size={15}/> FLAME</span><span>Trust is not an event. It's a commitment.</span><span>TESTNET PROTOTYPE</span></footer>
     </main>
   )
