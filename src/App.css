@@ -412,3 +412,24 @@ footer span:first-child {
   .member-info span { max-width: 135px; }
   .trust-score { display: none; }
 }
+
+/* GRANFLAME brand visibility fix */
+.brand {
+  color: #e6ffe9 !important;
+  background: rgba(30, 75, 48, 0.65) !important;
+  border: 1px solid rgba(140, 210, 150, 0.28) !important;
+  border-radius: 12px;
+  padding: 7px 13px 7px 7px;
+  cursor: pointer;
+  text-shadow: 0 0 18px rgba(120, 255, 155, 0.35);
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, #a8edaa, #4b9d69) !important;
+  color: #092516 !important;
+  box-shadow: 0 0 20px rgba(100, 230, 130, 0.3);
+}
+
+.brand:hover {
+  border-color: #8de6a0 !important;
+}
