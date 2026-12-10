@@ -1,3 +1,87 @@
-*{box-sizing:border-box}
-html{background:#111411}
-body{margin:0}
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #e4f5e9;
+  background: #06150e;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --pointer-x: 50vw;
+  --pointer-y: 40vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #06150e;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #e4f5e9;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(28,115,66,.28), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(12,75,43,.22), transparent 55%),
+    linear-gradient(135deg, #030d08, #092016 48%, #06150e);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 340px at var(--pointer-x) var(--pointer-y),
+    rgba(83,255,157,.14),
+    rgba(40,180,104,.055) 42%,
+    transparent 75%
+  );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, #b8ffcf 50%, transparent 100%),
+    radial-gradient(1px 1px at 75% 35%, #b8ffcf 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 72%, #b8ffcf 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 80%, #b8ffcf 50%, transparent 100%);
+  background-size: 240px 240px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #9cf5bd;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: rgba(56,217,139,.35);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

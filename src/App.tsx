@@ -41,6 +41,35 @@ export default function App() {
     localStorage.setItem('flame-activity', JSON.stringify(activity))
   }, [members, endorsedIds, activity])
 
+    useEffect(() => {
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+
+      document.documentElement.style.setProperty(
+        '--pointer-x',
+        `${event.clientX}px`
+      )
+
+      document.documentElement.style.setProperty(
+        '--pointer-y',
+        `${event.clientY}px`
+      )
+    }
+
+    const handlePointerLeave = () => {
+      document.documentElement.style.setProperty('--pointer-x', '50vw')
+      document.documentElement.style.setProperty('--pointer-y', '40vh')
+    }
+
+    window.addEventListener('pointermove', handlePointerMove)
+    document.addEventListener('pointerleave', handlePointerLeave)
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+      document.removeEventListener('pointerleave', handlePointerLeave)
+    }
+  }, [])
+
   const endorse = (id: number) => {
     const member = members.find(m => m.id === id)
     if (!member || endorsedIds.includes(id)) return
@@ -61,7 +90,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <nav className="topbar">
-        <div className="brand"><span className="brand-icon"><Flame /></span><span>FLAME</span></div>
+        <div className="brand"><span className="brand-icon"><Flame /></span><span>GRANFLAME</span></div>
         <span className="network-status"><span /> COMMUNITY TRUST NETWORK</span>
         <button className="add-button" onClick={addAgent}><Plus size={17}/> Add agent</button>
       </nav>
@@ -130,7 +159,7 @@ export default function App() {
         <p className="trust-note">Trust is not a one-time verification. It is an ongoing community commitment.</p>
       </section>
 
-      <footer><span><Flame size={15}/> FLAME</span><span>Trust is not an event. It's a commitment.</span><span>TESTNET PROTOTYPE</span></footer>
+      <footer><span><Flame size={15}/> GRANFLAME</span><span>Trust is not an event. It's a commitment.</span><span>TESTNET PROTOTYPE</span></footer>
     </main>
   )
 }
